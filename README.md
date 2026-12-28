@@ -6,11 +6,11 @@ L'accesso richiede la password del team: guida e strumenti sono cifrati (AES-256
 
 Il browser non può ricevere SRT (viaggia su UDP): la ricezione e le misure avvengono sul PC dell'operatore con FFmpeg e `srt-live-transmit`; il portale prepara la stringa e interpreta i risultati.
 
-La grafica è quella della Piattaforma TGI Sport, come in Playlist Check: menu laterale (sotto i 1024 px diventa un cassetto aperto da ☰), Montserrat, tema **scuro** predefinito e **chiaro** con l'interruttore *Light mode* / *Dark mode* nel menu e nella pagina di accesso. La scelta resta solo in quel browser (`localStorage`, chiave `tgi-tema`, la stessa di Playlist Check, che sta sullo stesso indirizzo github.io: la scelta vale per tutti e due); `app/tema.js` la applica nel `<head>`, prima che la pagina si disegni. I colori sono variabili dei due temi in `app/stile.css`: fuori da quei due blocchi non si scrivono colori (lo controlla `test/stile.test.js`, con il contrasto WCAG).
+La grafica è quella della Piattaforma TGI Sport, come in Playlist Check: menu laterale (sotto i 1024 px diventa un cassetto aperto da ☰), Hanken Grotesk con i titoli in Barlow Condensed, tema **scuro** predefinito e **chiaro** con l'interruttore *Light mode* / *Dark mode* nel menu e nella pagina di accesso. La scelta resta solo in quel browser (`localStorage`, chiave `tgi-tema`, la stessa di Playlist Check, che sta sullo stesso indirizzo github.io: la scelta vale per tutti e due); `app/tema.js` la applica nel `<head>`, prima che la pagina si disegni. I colori sono variabili dei due temi in `app/stile.css`: fuori da quei due blocchi non si scrivono colori (lo controlla `test/stile.test.js`, con il contrasto WCAG).
 
 ## Struttura
 
-- `index.html`, `app/` — la pagina (nessuna libreria esterna): moduli, menu e tema (`app.js`, `tema.js`), stile (`stile.css`), carattere Montserrat (`app/font/`, licenza OFL); in `Logo/` il logo nero (tema chiaro) e bianco (tema scuro).
+- `index.html`, `app/` — la pagina (nessuna libreria esterna): moduli, menu e tema (`app.js`, `tema.js`), stile (`stile.css`), carattere Hanken Grotesk (`app/font/`, licenza OFL); in `Logo/` il logo nero (tema chiaro) e bianco (tema scuro).
 - `contenuto/` — guida e pacchetti cifrati.
 - `test/` — test con `node --test "test/*.test.js"`.
 - `.github/workflows/windows.yml` — compila `srt-live-transmit.exe` dal codice ufficiale SRT e prova lo strumento su Windows.

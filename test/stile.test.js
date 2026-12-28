@@ -67,8 +67,8 @@ for (const [nome, t] of Object.entries(temi)) {
 }
 
 test('le variabili della Piattaforma hanno gli stessi valori', () => {
-  const comuni = { '--sfondo': ['#05070d', '#edf0f5'], '--pannello': ['#0d1322', '#ffffff'], '--lato': ['#080c16', '#ffffff'],
-    '--inchiostro': ['#eef1f8', '#0f1830'], '--accento': ['#1f5cff', '#0b2ff0'], '--errore': ['#ff6259', '#c62f28'], '--ok': ['#4cc77a', '#137a41'] };
+  const comuni = { '--sfondo': ['#0b1236', '#ededea'], '--pannello': ['#18214a', '#ffffff'], '--lato': ['#0b1236', '#ffffff'],
+    '--inchiostro': ['#ffffff', '#0b1236'], '--accento': ['#00f2ff', '#0060ff'], '--errore': ['#ff6f5e', '#b82a19'], '--ok': ['#d4ff3b', '#3f6b12'] };
   for (const [v, [s, c]] of Object.entries(comuni)) {
     assert.equal(temi.scuro[v], s, v + ' nello scuro');
     assert.equal(temi.chiaro[v], c, v + ' nel chiaro');

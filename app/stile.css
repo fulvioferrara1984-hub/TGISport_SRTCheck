@@ -1,53 +1,60 @@
 /* SRT Check — stile della Piattaforma TGI Sport, come Playlist Check: tema scuro predefinito e chiaro a scelta (app/tema.js),
-   Montserrat, menu laterale, schede arrotondate. I colori sono solo variabili dei due temi: fuori dai loro blocchi
+   Hanken Grotesk con i titoli in Barlow Condensed, menu laterale, schede arrotondate. I colori sono solo variabili dei due temi: fuori dai loro blocchi
    non si scrivono colori (lo controlla test/stile.test.js, con il contrasto WCAG). */
 @font-face {
-  font-family: 'Montserrat';
-  src: url('font/montserrat-latin.woff2') format('woff2');
+  font-family: 'Hanken Grotesk';
+  src: url('font/hanken-grotesk-latin.woff2') format('woff2');
   font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('font/barlow-condensed-extrabold-latin.woff2') format('woff2');
+  font-weight: 800;
   font-display: swap;
 }
 
 :root {
+  --display: 'Barlow Condensed', 'Hanken Grotesk', sans-serif;
   /* tema scuro, il predefinito; gli stessi valori della Piattaforma */
   color-scheme: dark;
-  --sfondo: #05070d;
-  --pannello: #0d1322;
-  --lato: #080c16;
-  --inchiostro: #eef1f8;
-  --inchiostro-2: #b4bccd;
-  --inchiostro-3: #7b859b;
-  --linea: rgba(255, 255, 255, .07);
-  --linea-forte: rgba(255, 255, 255, .14);
-  --accento: #1f5cff;
-  --accento-scuro: #8fb4ff;
-  --accento-sopra: #1a4fe0;
-  --accento-tenue: rgba(31, 92, 255, .16);
-  --link: #6ea2ff;
-  --marchio-gradiente: linear-gradient(90deg, #00e8fe, #0018fe);
-  --ok: #4cc77a;
-  --ok-tenue: rgba(76, 199, 122, .14);
-  --attenzione: #ff9a3c;
-  --attenzione-tenue: rgba(255, 154, 60, .14);
-  --errore: #ff6259;
-  --errore-tenue: rgba(255, 98, 89, .14);
-  --grigio: #9aa3b5;
+  --sfondo: #0b1236;
+  --pannello: #18214a;
+  --lato: #0b1236;
+  --inchiostro: #ffffff;
+  --inchiostro-2: #a9a9b2;
+  --inchiostro-3: #8a93ad;
+  --linea: #28315c;
+  --linea-forte: #3a4470;
+  --accento: #00f2ff;
+  --accento-scuro: #00f2ff;
+  --accento-sopra: #00abff;
+  --accento-tenue: rgba(0, 242, 255, .14);
+  --link: #00f2ff;
+  --marchio-gradiente: #00f2ff;
+  --ok: #d4ff3b;
+  --ok-tenue: rgba(212, 255, 59, .14);
+  --attenzione: #ffa92e;
+  --attenzione-tenue: rgba(255, 169, 46, .14);
+  --errore: #ff6f5e;
+  --errore-tenue: rgba(255, 90, 71, .12);
+  --grigio: #a9a9b2;
   --grigio-tenue: rgba(255, 255, 255, .06);
   --hover: rgba(255, 255, 255, .05);
-  --voce-attiva: rgba(255, 255, 255, .07);
-  --alone: radial-gradient(60% 60% at 70% 30%, rgba(40, 70, 255, .22), transparent 70%), radial-gradient(40% 50% at 20% 10%, rgba(0, 232, 254, .10), transparent 70%);
-  --su-accento: #ffffff;
-  --campo: #0a1020;
-  --intestazione-tabella: #111a2e;
-  --riga-sopra: #141e36;
-  --bordo-ok: rgba(76, 199, 122, .35);
-  --bordo-attenzione: rgba(255, 154, 60, .35);
-  --bordo-errore: rgba(255, 98, 89, .35);
-  --velo: rgba(0, 0, 0, .6);
+  --voce-attiva: rgba(0, 242, 255, .12);
+  --alone: none;
+  --su-accento: #0b1236;
+  --campo: #0b1236;
+  --intestazione-tabella: #18214a;
+  --riga-sopra: #1e2857;
+  --bordo-ok: rgba(212, 255, 59, .35);
+  --bordo-attenzione: rgba(255, 169, 46, .35);
+  --bordo-errore: rgba(255, 90, 71, .35);
+  --velo: rgba(11, 18, 54, .72);
   --ombra: none;
   --ombra-finestra: 0 20px 40px rgba(0, 0, 0, .5);
   --ombra-menu: 0 10px 24px rgba(0, 0, 0, .45);
-  --bordo-info: rgba(31, 92, 255, .4);
+  --bordo-info: rgba(0, 242, 255, .4);
   /* solo SRT Check: linee RTT e Buffer dei grafici di Statistics e fondo dei blocchi di codice */
   --serie-rtt: #b48cff;
   --serie-buffer: #4fc3ff;
@@ -58,7 +65,7 @@
   --t-16: 16px;
   --t-20: 20px;
   --t-28: 28px;
-  font-family: 'Montserrat', system-ui, sans-serif;
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
   font-size: var(--t-14);
   color: var(--inchiostro);
   background: var(--sfondo);
@@ -66,45 +73,47 @@
 
 :root[data-tema="chiaro"] {
   color-scheme: light;
-  --sfondo: #edf0f5;
+  --sfondo: #ededea;
   --pannello: #ffffff;
   --lato: #ffffff;
-  --inchiostro: #0f1830;
-  --inchiostro-2: #4f5a70;
-  --inchiostro-3: #808ba0;
-  --linea: #dde2eb;
-  --linea-forte: #c6cdda;
-  --accento: #0b2ff0;
-  --accento-scuro: #0822c4;
-  --accento-sopra: #0822c4;
-  --accento-tenue: #e8edff;
-  --link: #0b2ff0;
-  --ok: #137a41;
-  --ok-tenue: #e7f6ee;
-  --attenzione: #a85000;
-  --attenzione-tenue: #fff4e0;
-  --errore: #c62f28;
-  --errore-tenue: #fdecea;
-  --grigio: #5d6577;
-  --grigio-tenue: #eff2f6;
-  --hover: #f1f4f9;
-  --voce-attiva: #e8edff;
-  --alone: radial-gradient(50% 60% at 75% 20%, rgba(11, 47, 240, .07), transparent 70%);
+  --inchiostro: #0b1236;
+  --inchiostro-2: #55555e;
+  --inchiostro-3: #656570;
+  --linea: #c9c9c4;
+  --linea-forte: #a9a9b2;
+  --accento: #0060ff;
+  --accento-scuro: #0047c8;
+  --accento-sopra: #004bd2;
+  --accento-tenue: rgba(0, 96, 255, .10);
+  --link: #005af0;
+  --ok: #3f6b12;
+  --ok-tenue: #edf4e0;
+  --attenzione: #8a4a00;
+  --attenzione-tenue: #faeedd;
+  --errore: #b82a19;
+  --errore-tenue: #fbe8e4;
+  --grigio: #55555e;
+  --grigio-tenue: #e4e4e0;
+  --hover: #e4e4e0;
+  --voce-attiva: rgba(0, 96, 255, .10);
+  --alone: none;
   --su-accento: #ffffff;
   --campo: #ffffff;
-  --intestazione-tabella: #f8f9fc;
-  --riga-sopra: #f7f9ff;
-  --bordo-ok: #bfe5cf;
-  --bordo-attenzione: #f2d7a6;
-  --bordo-errore: #f3c3bf;
-  --velo: rgba(15, 24, 48, .4);
-  --ombra: 0 1px 2px rgba(15, 24, 48, .04), 0 8px 24px rgba(15, 24, 48, .05);
-  --ombra-finestra: 0 20px 40px rgba(15, 24, 48, .2);
-  --ombra-menu: 0 10px 24px rgba(15, 24, 48, .15);
-  --bordo-info: #c7d2ff;
+  --intestazione-tabella: #f6f6f3;
+  --riga-sopra: #f6f6f3;
+  --bordo-ok: #c7dca3;
+  --bordo-attenzione: #e3c79c;
+  --bordo-errore: #ebbdb4;
+  --velo: rgba(11, 18, 54, .40);
+  --ombra: 0 1px 2px rgba(11, 18, 54, .05), 0 8px 24px rgba(11, 18, 54, .06);
+  --ombra-finestra: 0 20px 40px rgba(11, 18, 54, .2);
+  --ombra-menu: 0 10px 24px rgba(11, 18, 54, .15);
+  --bordo-info: rgba(0, 96, 255, .4);
   --serie-rtt: #7a3fc4;
   --serie-buffer: #08789e;
-  --codice: #eef1f6;
+  --codice: #f6f6f3;
+
+  --marchio-gradiente: #0b1236;
 }
 
 * { box-sizing: border-box; }
@@ -114,6 +123,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--link); }
 [hidden] { display: none !important; }
 h1, h2, h3 { line-height: 1.25; }
+
+/* ---------- marchio 2027: i titoli in Barlow Condensed maiuscolo ---------- */
+h1, h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .005em; line-height: 1.05; }
 .piccolo { font-size: var(--t-12); }
 
 /* ---------- tema: logo del tema, icone a tratto, interruttore ---------- */
