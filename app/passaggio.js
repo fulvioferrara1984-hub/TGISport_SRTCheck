@@ -29,7 +29,10 @@
   }
 
   function crea(strumento, ambiente) {
-    const { location, history, sessionStorage, crypto } = ambiente || self;
+    const mondo = ambiente || self;
+    const { location, history, crypto } = mondo;
+    // se il browser blocca i dati dei siti lancia già leggere sessionStorage: si legge dove l'errore è previsto
+    const archivio = () => mondo.sessionStorage;
     // una voce per tool: i tool stanno sulla stessa origine, quindi in una scheda condividono sessionStorage
     const voce = 'tgi-passaggio:' + strumento;
     const inLocale = () => location.protocol === 'file:' || LOCALI.includes(location.hostname);
@@ -41,7 +44,7 @@
       const pubblica = aTesto(await crypto.subtle.exportKey('spki', coppia.publicKey));
       const privata = await crypto.subtle.exportKey('jwk', coppia.privateKey);
       try {
-        sessionStorage.setItem(voce, JSON.stringify({ privata, ricerca: location.search, ancora }));
+        archivio().setItem(voce, JSON.stringify({ privata, ricerca: location.search, ancora }));
       } catch (e) {
         throw errore('archivio', e);
       }
@@ -51,8 +54,8 @@
 
     function riprendi() {
       try {
-        const v = JSON.parse(sessionStorage.getItem(voce));
-        sessionStorage.removeItem(voce);
+        const v = JSON.parse(archivio().getItem(voce));
+        archivio().removeItem(voce);
         return v;
       } catch {
         return null;
