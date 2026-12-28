@@ -7,11 +7,11 @@ const path = require('node:path');
 
 const RADICE = path.join(__dirname, '..');
 const HTML = fs.readFileSync(path.join(RADICE, 'index.html'), 'utf8');
-const VERSIONE = '14';
+const VERSIONE = '15';
 
 test('stessa versione per tutti i file della pagina', () => {
   const versioni = [...HTML.matchAll(/\?v=([0-9]+)"/g)].map((m) => m[1]);
-  assert.ok(versioni.length >= 15, 'file con la versione: ' + versioni.length);
+  assert.ok(versioni.length >= 16, 'file con la versione: ' + versioni.length);
   assert.deepEqual([...new Set(versioni)], [VERSIONE]);
 });
 
@@ -42,7 +42,7 @@ test('cassetto, percorso, data e sezioni della pagina', () => {
   assert.ok(HTML.includes('<aside class="lato" id="menu-laterale">'));
   assert.match(HTML, /<button type="button" class="bottone leggero apri-menu" id="apri-menu" aria-label="Open menu" aria-controls="menu-laterale" aria-expanded="false">/);
   assert.match(HTML, /<p class="percorso">SRT Check \/ <b id="percorso-vista">Check<\/b><\/p>/);
-  ['velo-lato', 'oggi', 'btn-esci', 'avvisi', 'accesso', 'accesso-form', 'accesso-password', 'accesso-ricorda', 'accesso-errore', 'accesso-entra']
+  ['velo-lato', 'oggi', 'avvisi', 'accesso', 'accesso-form', 'accesso-testo', 'accesso-campo', 'accesso-chiave', 'accesso-errore', 'accesso-entra', 'accesso-riprova']
     .forEach((id) => assert.ok(HTML.includes(`id="${id}"`), id));
   ['check', 'build', 'statistics', 'download'].forEach((v) => {
     assert.ok(HTML.includes(`<section class="vista" id="vista-${v}"`), 'vista-' + v);
@@ -63,4 +63,10 @@ test('interruttore del tema nel menu e nella pagina di accesso; logo bianco e ne
 test('font e logo della grafica sono nel sito', () => {
   ['app/font/hanken-grotesk-latin.woff2', 'app/font/barlow-condensed-extrabold-latin.woff2', 'app/font/OFL.txt', 'app/tema.js', 'Logo/TGI-Sport_white.svg', 'Logo/TGI-Sport_navy.svg']
     .forEach((f) => assert.ok(fs.existsSync(path.join(RADICE, f)), f));
+});
+
+test('accesso con l\'account della piattaforma: niente password né Sign out, il link per tornarci', () => {
+  assert.ok(HTML.indexOf('app/passaggio.js') > 0 && HTML.indexOf('app/passaggio.js') < HTML.indexOf('app/accesso.js'), 'passaggio.js prima di accesso.js');
+  assert.equal(/accesso-ricorda|btn-esci|Remember on|Sign out|Sign in|password<|team password/i.test(HTML), false);
+  assert.match(HTML, /<a [^>]*id="vai-piattaforma"[^>]* href="https:\/\/tgi-availability\.web\.app\/tools"[^>]*>.*TGI Platform<\/a>/);
 });

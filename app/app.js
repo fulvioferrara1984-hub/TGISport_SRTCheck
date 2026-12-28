@@ -67,9 +67,7 @@
     $('velo-lato').addEventListener('click', () => chiudiMenu(true));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') chiudiMenu(true); });
     $('oggi').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-    $('btn-esci').addEventListener('click', () => SC.accesso.esci());
     app.chiave = await SC.accesso.sblocca();
-    $('btn-esci').hidden = false;
     document.body.classList.add('pronto');
     vai('check');
   }

@@ -176,7 +176,7 @@ h1, h2 { font-family: var(--display); font-weight: 800; text-transform: uppercas
 }
 @media (prefers-reduced-motion: reduce) { .lato { transition: none; } }
 
-/* ---------- accesso con la password del team ---------- */
+/* ---------- accesso con l'account della piattaforma ---------- */
 .accesso {
   position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; align-content: center; gap: 12px; padding: 16px; overflow: auto;
   background: var(--alone), var(--sfondo);
@@ -185,7 +185,6 @@ h1, h2 { font-family: var(--display); font-weight: 800; text-transform: uppercas
   position: relative; overflow: hidden; width: min(400px, 100%); display: grid; gap: 14px; padding: 28px 26px 24px;
   background: var(--pannello); border: 1px solid var(--linea); border-radius: var(--raggio); box-shadow: var(--ombra-finestra);
 }
-.accesso.in-attesa .accesso-scheda, .accesso.in-attesa .interruttore-tema { visibility: hidden; }
 .accesso-scheda::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--marchio-gradiente); }
 .accesso-logo { justify-self: start; }
 .accesso-logo img { height: 40px; }
@@ -196,7 +195,7 @@ h1, h2 { font-family: var(--display); font-weight: 800; text-transform: uppercas
 
 
 /* ---------- pagina ---------- */
-/* prima dell'accesso il menu e le sezioni non si vedono (sotto c'è la pagina della password) */
+/* prima dell'accesso il menu e le sezioni non si vedono (sotto c'è la pagina di accesso) */
 body:not(.pronto) .lato nav, body:not(.pronto) .pagina { visibility: hidden; }
 .pagina { max-width: 1320px; margin: 0 auto; padding: 20px 20px 60px; }
 .vista h1 { margin: 0 0 6px; font-size: var(--t-28); font-weight: 700; letter-spacing: -.01em; }
