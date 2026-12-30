@@ -9,6 +9,14 @@
     return null;
   }
 
+  // Sul telefono le righe delle tabelle diventano schede: ogni cella porta con sé il nome della sua colonna.
+  function etichettaCelle(guida) {
+    guida.querySelectorAll('table').forEach((t) => {
+      const nomi = [...t.querySelectorAll('thead th')].map((th) => th.textContent);
+      t.querySelectorAll('tbody tr').forEach((r) => [...r.children].forEach((c, i) => { if (nomi[i]) c.dataset.colonna = nomi[i]; }));
+    });
+  }
+
   async function avvia(contenitore, chiave) {
     const { el } = SC.check.interfaccia;
     const box = el('section', 'scheda scarica');
@@ -42,6 +50,7 @@
     contenitore.appendChild(guida);
     try {
       guida.innerHTML = await SC.contenuto.guida(chiave); // guida del team, decifrata con la sua chiave
+      etichettaCelle(guida);
     } catch (e) {
       guida.appendChild(el('p', 'errore', 'The guide could not be opened: ' + e.message));
     }

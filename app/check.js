@@ -74,7 +74,7 @@
     box.appendChild(el('h2', '', 'Summary'));
     box.appendChild(el('p', 'frase-modalita', frasemodalita(r)));
     const dl = el('dl');
-    const riga = (nome, valore) => { dl.appendChild(el('dt', '', nome)); const dd = el('dd'); if (typeof valore === 'string') dd.textContent = valore; else dd.appendChild(valore); dl.appendChild(dd); };
+    const riga = (nome, valore) => { const dd = el('dd'); if (typeof valore === 'string') dd.textContent = valore; else dd.appendChild(valore); const voce = el('div'); voce.append(el('dt', '', nome), dd); dl.appendChild(voce); };
     riga('Mode', r.modalita);
     riga('Address', r.host || '—');
     riga('Port', r.porta === null ? '—' : String(r.porta));
@@ -129,12 +129,13 @@
       });
       esito.appendChild(box);
     }
-    if (r.riepilogo) esito.appendChild(riepilogo(r.riepilogo));
-    if (r.note.length) esito.appendChild(elencoMessaggi('Automatic corrections', 'grigio', r.note));
+    // quello che serve portare via, subito dopo quello da sapere
     if (r.pronta) {
       esito.appendChild(stringaPronta('Ready string', r.pronta));
       esito.lastChild.appendChild(el('p', 'nota', 'Paste this string into the SRT Check tool on your computer (see Download & guide).'));
     }
+    if (r.riepilogo) esito.appendChild(riepilogo(r.riepilogo));
+    if (r.note.length) esito.appendChild(elencoMessaggi('Automatic corrections', 'grigio', r.note));
   }
 
   function imposta(testo) {
