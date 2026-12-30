@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const RADICE = path.join(__dirname, '..');
 const HTML = fs.readFileSync(path.join(RADICE, 'index.html'), 'utf8');
-const VERSIONE = '15';
+const VERSIONE = '16';
 
 test('stessa versione per tutti i file della pagina', () => {
   const versioni = [...HTML.matchAll(/\?v=([0-9]+)"/g)].map((m) => m[1]);

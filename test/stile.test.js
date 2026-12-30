@@ -73,7 +73,7 @@ test('le variabili della Piattaforma hanno gli stessi valori', () => {
     assert.equal(temi.scuro[v], s, v + ' nello scuro');
     assert.equal(temi.chiaro[v], c, v + ' nel chiaro');
   }
-  assert.equal(temi.scuro['--raggio'], '16px');
+  assert.equal(temi.scuro['--raggio'], '14px');
 });
 
 test('il pulsante principale sotto il mouse usa il suo fondo', () => {
@@ -107,15 +107,40 @@ test('un campo senza nota sotto non si allunga per pareggiare quello accanto (Bu
   assert.match(r[1], /align-content: start;/);
 });
 
-test('Statistics: nei riquadri dei numeri l\'etichetta sta in alto e il numero in basso, allineato fra riquadri vicini', () => {
+test('Statistics: nei riquadri dei numeri etichetta, numero e dettaglio stanno sempre nello stesso ordine', () => {
   const r = /\n\.totale \{([^}]*)\}/.exec(css);
   assert.ok(r, 'regola .totale');
-  assert.match(r[1], /align-content: space-between;/);
+  assert.match(r[1], /align-content: start;/);
+  assert.match(css, /\.totale span \{ order: 1;/);
   assert.match(css, /\.totale b \{ order: 2;/);
+  assert.match(css, /\.totale small \{ order: 3;/);
+});
+
+test('Statistics: sette numeri riempiono due righe da quattro, perché il primo occupa due colonne', () => {
+  assert.match(css, /\n\.totali \{ display: grid; grid-template-columns: repeat\(4, minmax\(0, 1fr\)\);/);
+  assert.match(css, /\.totale:first-child \{ grid-column: span 2; \}/);
 });
 
 test('telefono: come nella Piattaforma la barra perde la data, così il percorso resta su una riga', () => {
   const stretti = [...css.matchAll(/@media \(max-width: 720px\) \{([\s\S]*?)\n\}/g)].map((m) => m[1]).join('\n');
   assert.match(stretti, /\.oggi \{ display: none; \}/);
-  assert.match(stretti, /\.barra-pagina \{ padding: 10px 12px; \}/);
+  const percorso = /\n\.percorso \{([^}]*)\}/.exec(css);
+  assert.ok(percorso, 'regola .percorso');
+  assert.match(percorso[1], /white-space: nowrap;/);
+  assert.match(percorso[1], /text-overflow: ellipsis;/);
+});
+
+// Comandi: un'altezza sola per pulsanti, campi e menu; sul telefono è quella di un dito.
+test('pulsanti, campi e menu hanno la stessa altezza, 44 px sul telefono', () => {
+  assert.equal(temi.scuro['--comando'], '36px');
+  for (const regola of [/\n\.bottone, button\.primario \{([^}]*)\}/, /\ninput\[type="text"\], [^{]*select, textarea \{([^}]*)\}/]) {
+    const r = regola.exec(css);
+    assert.ok(r, 'regola mancante: ' + regola);
+    assert.match(r[1], /min-height: var\(--comando\);/);
+  }
+  assert.match(css, /@media \(max-width: 720px\) \{[\s\S]*?:root \{ --comando: 44px;/);
+});
+
+test('l\'unità dei grafici non passa in maiuscolo con il titolo: Mb/s non diventa MB/S', () => {
+  assert.match(css, /\n\.unita \{[^}]*text-transform: none;/);
 });
